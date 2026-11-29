@@ -1,25 +1,27 @@
 # Libraries and Dependencies
 
-The Arduino firmware uses the following libraries:
+## Arduino firmware
 
-| Library | Header File | Purpose |
+Install these from the Arduino IDE Library Manager (Sketch → Include Library → Manage Libraries):
+
+| Library | Header | Used for |
 |---|---|---|
-| DHT Sensor Library | `DHT.h` | Temperature and humidity monitoring |
-| Servo | `Servo.h` | Servo motor control |
-| Arduino-IRremote | `IRremote.hpp` | Infrared remote control |
-| MD_MAX72XX | `MD_MAX72xx.h` | MAX7219 LED matrix control |
+| DHT sensor library (Adafruit) | `DHT.h` | DHT11 temperature and humidity |
+| IRremote (Armin Joachimsmeyer) | `IRremote.hpp` | NEC infrared remote |
+| MD_MAX72XX (majicdesigns) | `MD_MAX72xx.h` | MAX7219 LED matrix |
+| Servo (bundled with the IDE) | `Servo.h` | SG90 door servo |
 
-## Installation
+The DHT library also asks for the Adafruit Unified Sensor library; accept it when prompted.
 
-The required libraries can be installed through the Arduino IDE Library Manager.
+## Raspberry Pi software
 
-1. Open Arduino IDE.
-2. Navigate to Sketch → Include Library → Manage Libraries.
-3. Search for each library listed above.
-4. Install the required libraries.
+Python 3.11 or 3.12. The packages are listed in [`raspberry-pi/requirements.txt`](../raspberry-pi/requirements.txt):
 
-## Hardware Platform
-
-- Microcontroller: Arduino UNO
-- Additional computing platform: Raspberry Pi 4 Model B
-- Display: Four MAX7219 8×8 LED matrix modules
+| Package | Used for |
+|---|---|
+| `ultralytics` | YOLOv8 face detection (`best.pt`) |
+| `facenet-pytorch`, `torch`, `torchvision` | FaceNet (InceptionResnetV1, VGGFace2 weights) face embeddings |
+| `opencv-python`, `numpy` | Camera capture and image processing |
+| `pyserial` | Serial link to the Arduino |
+| `flask` | Web dashboard and MJPEG video stream |
+| `python-dotenv` | Settings from `.env` |

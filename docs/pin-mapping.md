@@ -20,6 +20,6 @@ This document describes the connections between the Arduino UNO and the hardware
 
 ## Notes
 
-- Four MAX7219 8×8 LED matrix modules are connected in series.
-- The LED matrices form a combined 32×8 display.
-- The Raspberry Pi 4 Model B communicates with the Arduino through serial communication.
+- The four MAX7219 modules are daisy-chained into a 32×8 display and driven by software SPI on D9–D11.
+- The mode button uses the internal pull-up (pressed = LOW).
+- The Raspberry Pi 4 connects to the Arduino through the USB port (hardware serial on D0/D1, 115200 baud), so D0 and D1 are left free.

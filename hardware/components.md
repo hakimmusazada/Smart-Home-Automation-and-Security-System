@@ -1,17 +1,19 @@
 # Hardware Components
 
-This document lists the main electronic components used in the Smart Home Automation and Security System.
-
-| Component | Function |
+| Component | Role |
 |---|---|
-| Arduino UNO | Main microcontroller responsible for controlling the system |
-| DHT11 Sensor | Measures temperature and humidity |
-| HC-SR04 Ultrasonic Sensor | Detects nearby objects and measures distance |
-| SG90 Servo Motor | Controls the locking mechanism |
-| IR Receiver | Receives commands from the remote control |
-| MAX7219 LED Matrix (4 × 8×8) | Displays system status, notifications, and the Dino mini-game |
-| Buzzer | Provides audible alerts |
-| LEDs | Indicate system status and security alerts |
-| Push Button | Allows physical mode control |
-| Raspberry Pi 4B | Used as part of the system's computing and control setup |
+| Arduino UNO | Real-time controller for all sensors, actuators and the display |
+| Raspberry Pi 4 Model B | Face detection and recognition, web dashboard |
+| USB camera | Captures the face at the door (connected to the Raspberry Pi) |
+| DHT11 | Temperature and humidity |
+| HC-SR04 | Detects a person within 30 cm of the door |
+| LDR (with divider resistor) | Ambient light level for automatic lighting |
+| SG90 servo | Door lock (0° locked, 90° unlocked) |
+| IR receiver + NEC remote | Manual control and game input |
+| 4 × MAX7219 8×8 LED matrix (FC16 modules) | 32×8 display for status text and the Dino game |
+| Buzzer | Confirmation beeps and alarm |
+| LEDs | Room light and alarm indicators |
+| Push button | Switches between autonomous and manual mode |
+| Breadboard, jumper wires, USB A–B cable | Wiring and Arduino–Pi link |
 
+Pin assignments are in [docs/pin-mapping.md](../docs/pin-mapping.md).

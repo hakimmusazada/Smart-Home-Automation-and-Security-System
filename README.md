@@ -1,90 +1,66 @@
-![Smart Home System - Dino Game Mode](hardware/photos/Smart%20Home%20-%20Dino%20Game.jpg)
-# Smart-Home-Automation-and-Security-System
-Smart home system combining environmental monitoring, automated response to monitored changes, security alerts for emergency cases, remote control, and a mini game in LED matrix display. The system has 3 modes; 
-1. Auto Mode - Fully Automated response to environmental changes or emergency cases.
-2. Manual Mode- IR remote controller-based control over the whole system
-3. Game Mode - Entertainment focused mode inside the Manual Mode, containing a dino game. 
+# Smart Home Automation and Security System
 
-## Project Overview
+An Arduino UNO and Raspberry Pi 4 prototype that combines environmental monitoring, automatic lighting, IR remote control, a camera-based door security sequence and a Dino mini-game on a 32×8 LED matrix.
 
-This project aims to integrate multiple electronic components into a single smart home system. It uses an Arduino microcontroller to interact with sensors, a servo motor, an infrared remote controller, and a four-module LED matrix display.
+The Arduino handles all sensors and actuators in real time. The Raspberry Pi runs face detection and recognition and a local web dashboard. The two talk over a USB serial link at 115200 baud using a simple text protocol.
 
-A Raspberry Pi is also part of the hardware setup for potential advanced processing and computer vision functionality for security system.
+![Prototype running the Dino game on the LED matrix](hardware/photos/dino-game-mode.jpg)
 
-## Features
+## How it works
 
-- **Dual Operating Modes:** Autonomous and manual control.
-- **Environmental Monitoring:** Temperature and humidity measurement using a DHT11 sensor.
-- **Automatic Lighting:** Light-level detection using an LDR sensor.
-- **Proximity Detection:** Distance measurement using an HC-SR04 ultrasonic sensor.
-- **Servo-Based Door Lock:** Servo motor control for a door-lock prototype.
-- **Security Alerts:** Buzzer and LED indicators for visual and audible alerts.
-- **Infrared Remote Control:** Remote operation of supported system functions.
-- **LED Matrix Display:** A 32×8 display built from four chained 8×8 LED matrices.
-- **Dino Game Mode:** An interactive mi     ni-game designed for the LED matrix.
+**Autonomous mode (default)**
+- The LDR switches the room light on when the room gets dark.
+- When the HC-SR04 sees something closer than 30 cm, the Arduino shows `SCANNING` and sends `EVENT:PERSON_DETECTED` to the Raspberry Pi.
+- The Pi opens the camera, detects the face with YOLOv8 and compares its FaceNet embedding with the enrolled faces in a local SQLite database.
+- A face that matches in 3 consecutive frames → `CMD:FACE_KNOWN`: the servo unlocks the door for 3 s and the matrix shows `WELCOME`.
+- A face that is unknown in 3 consecutive frames → `CMD:FACE_UNKNOWN`: buzzer alarm and flashing red LED for 5 s, matrix shows `ALERT`.
+- With no verdict within 10 s the Arduino returns to idle.
 
-*Note: The final implementation and testing status of each feature will be documented as the project is validated.*
+**Manual mode** (toggled with the push button)
 
-## Hardware Components
+| IR button | Action |
+|---|---|
+| 1 / 2 / 3 | Show temperature / humidity / light level |
+| 4 / 5 | Room light on / off |
+| 6 / 7 | Lock / unlock door |
+| 8 | Enter or leave the Dino game |
 
-The main components include:
+**Dino game** (inside manual mode): jump over randomly generated cacti; the game speeds up as the score grows. A score screen follows each game over.
 
-- Arduino UNO
-- Raspberry Pi 4
-- DHT11 temperature and humidity sensor
-- HC-SR04 ultrasonic distance sensor
-- Light-dependent resistor (LDR)
-- SG90 servo motor
-- Infrared receiver and remote controller
-- Four 8×8 LED matrix modules with MAX7219 control
-- Buzzer
-- LEDs
-- Push button
-- Breadboard and jumper wires
+## Hardware
 
-## System Architecture
+Arduino UNO · Raspberry Pi 4 Model B · USB camera · DHT11 · HC-SR04 · LDR · SG90 servo · IR receiver and NEC remote · 4 × MAX7219 8×8 LED matrix (FC16) · buzzer · LEDs · push button.
 
-The Arduino serves as the main controller for the connected sensors and actuators. Sensor readings and control inputs are used to determine the system's responses.
+Pin assignments: [docs/pin-mapping.md](docs/pin-mapping.md). Component list: [hardware/components.md](hardware/components.md).
 
-The Raspberry Pi provides a platform for additional processing tasks that may be integrated into the project.
-
-The LED matrix displays information and provides the interface for the Dino mini-game.
-
-A detailed system architecture diagram and circuit schematic will be added as the hardware documentation is completed.
-
-## Repository Structure
+## Repository structure
 
 ```text
-smart-home-automation-and-security-system/
-├── README.md
-├── arduino/
-├── hardware/
-├── docs/
-├── media/
-└── tests/
+├── firmware/SmartHomeSystem/   Arduino UNO sketch (sensors, actuators, display, game)
+├── raspberry-pi/               Face detection/recognition, serial bridge, web dashboard
+├── docs/                       Pin mapping, serial protocol, software notes, libraries, tests
+└── hardware/                   Component list and photos
 ```
 
-The directories will contain the source code, hardware documentation, project images, usage instructions, and test results as they are prepared.
+## Getting started
 
-## Getting Started
+**Arduino**
+1. Install the libraries listed in [docs/libraries.md](docs/libraries.md).
+2. Open `firmware/SmartHomeSystem/SmartHomeSystem.ino` in the Arduino IDE and upload it to the UNO.
 
-To reproduce the project, you will need the listed hardware components, a compatible Arduino development environment, and the required libraries.
+**Raspberry Pi**: follow [raspberry-pi/README.md](raspberry-pi/README.md) to install the Python packages, enroll faces and start the system with `python main.py`.
 
-Detailed wiring instructions, library dependencies, installation steps, and operating instructions will be provided in the corresponding documentation.
+## Serial protocol
 
-## Testing and Results
+Message format is `TAG:KEY:VALUE`, one message per line. The full list is in [docs/communication-protocol.md](docs/communication-protocol.md).
 
-Testing documentation, demonstration images, and video links will be added as the system's functions are verified.
+## Known limitations
 
-## Future Improvements
-
-Potential improvements include:
-
-- Integrating and validating Raspberry Pi-based computer vision.
-- Completing the circuit schematic and wiring documentation.
-- Expanding system testing and reliability checks.
-- Improving documentation and the user interface.
+- The game-over animation and score screen use blocking delays; the rest of the system pauses until a remote button is pressed, and pressing 8 after a game over restarts the game instead of leaving it.
+- The Arduino accepts `CMD:FACE_KNOWN` in any state, and the dashboard's test buttons send these commands without authentication. Keep the dashboard bound to `127.0.0.1` or a trusted network.
+- The recognition threshold (`RECOGNITION_THRESHOLD` in `raspberry-pi/config.py`) is not calibrated; it should be tuned on real enrolled faces. There is no liveness check, so a photo of an enrolled person could pass.
+- After a verdict the camera stays open for about 1.5 s, during which a second verdict can be sent.
 
 ## License
 
-A license will be added after the project's licensing terms have been selected.
+[MIT](LICENSE)
