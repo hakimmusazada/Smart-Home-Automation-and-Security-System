@@ -64,7 +64,8 @@ Message format is `TAG:KEY:VALUE`, one message per line. The full list is in [do
 
 Contributors:
 Hakim Musazada ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
-Yusif Novruzlu ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
+
+Yusif Novruzlu ([@yusifnovruzlu](https://github.com/yusifnovruzlu),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
 
 
 ## License
