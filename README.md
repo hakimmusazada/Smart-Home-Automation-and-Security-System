@@ -62,12 +62,6 @@ Message format is `TAG:KEY:VALUE`, one message per line. The full list is in [do
 - After a verdict the camera stays open for about 1.5 s, during which a second verdict can be sent.
 
 
-Contributors:
-Hakim Musazada ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
-
-Yusif Novruzlu ([@yusifnovruzlu](https://github.com/YUSIFN06),[Linkedin](https://www.linkedin.com/in/yusif-novruzlu-012200290))
-
-
 ## License
 
 [MIT](LICENSE)
