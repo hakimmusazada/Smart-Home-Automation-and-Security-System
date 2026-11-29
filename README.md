@@ -4,6 +4,14 @@ An Arduino UNO and Raspberry Pi 4 prototype that combines environmental monitori
 
 The Arduino handles all sensors and actuators in real time. The Raspberry Pi runs face detection and recognition and a local web dashboard. The two talk over a USB serial link at 115200 baud using a simple text protocol.
 
+
+Contributors:
+
+Hakim Musazada ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
+
+Yusif Novruzlu ([@yusifnovruzlu](https://github.com/YUSIFN06),[Linkedin](https://www.linkedin.com/in/yusif-novruzlu-012200290))
+
+
 ![Prototype running the Dino game on the LED matrix](hardware/photos/dino-game-mode.jpg)
 
 ## How it works
