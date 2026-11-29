@@ -61,6 +61,12 @@ Message format is `TAG:KEY:VALUE`, one message per line. The full list is in [do
 - The recognition threshold (`RECOGNITION_THRESHOLD` in `raspberry-pi/config.py`) is not calibrated; it should be tuned on real enrolled faces. There is no liveness check, so a photo of an enrolled person could pass.
 - After a verdict the camera stays open for about 1.5 s, during which a second verdict can be sent.
 
+
+Contributors:
+Hakim Musazada ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
+Yusif Novruzlu ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](https://www.linkedin.com/in/hakim-musazada))
+
+
 ## License
 
 [MIT](LICENSE)
