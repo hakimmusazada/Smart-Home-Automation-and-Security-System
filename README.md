@@ -12,6 +12,7 @@ Hakim Musazada ([@hakimmusazada](https://github.com/hakimmusazada),[Linkedin](ht
 Yusif Novruzlu ([@yusifnovruzlu](https://github.com/YUSIFN06),[Linkedin](https://www.linkedin.com/in/yusif-novruzlu-012200290))
 
 
+
 ![Prototype running the Dino game on the LED matrix](hardware/photos/dino-game-mode.jpg)
 
 ## How it works
